@@ -27,8 +27,11 @@ public class HolidayServiceImpl implements HolidayServiceI {
     @Override
     @Transactional
     public HolidayDto addHoliday(HolidayDto holidayDto) {
+        validate(holidayDto, null);
         HolidayEntity entity = holidayMapper.toHolidayEntity(holidayDto);
         entity.setId(null);
+        entity.setHolidayType(normalizeType(holidayDto.getHolidayType()));
+        entity.setIsPaid(holidayDto.getIsPaid() == null ? Boolean.TRUE : holidayDto.getIsPaid());
 
         HolidayEntity saved = holidayRepository.save(entity);
 
@@ -37,7 +40,7 @@ public class HolidayServiceImpl implements HolidayServiceI {
 
     @Override
     public List<HolidayDto> getAllHolidays() {
-        return holidayMapper.toHolidayDtoList(holidayRepository.findAll());
+        return holidayMapper.toHolidayDtoList(holidayRepository.findAllByOrderByHolidayDateAsc());
     }
 
     @Override
@@ -53,9 +56,11 @@ public class HolidayServiceImpl implements HolidayServiceI {
         HolidayEntity existing = holidayRepository.findById(id)
                 .orElseThrow(() -> new AppException("Holiday not found", HttpStatus.NOT_FOUND));
 
+        validate(holidayDto, id);
         existing.setHolidayDate(holidayDto.getHolidayDate());
-        existing.setHolidayName(holidayDto.getHolidayName());
-        existing.setIsPaid(holidayDto.getIsPaid());
+        existing.setHolidayName(holidayDto.getHolidayName().trim());
+        existing.setHolidayType(normalizeType(holidayDto.getHolidayType()));
+        existing.setIsPaid(holidayDto.getIsPaid() == null ? Boolean.TRUE : holidayDto.getIsPaid());
 
         return holidayMapper.toHolidayDto(holidayRepository.save(existing));
     }
@@ -68,5 +73,34 @@ public class HolidayServiceImpl implements HolidayServiceI {
         HolidayDto dto = holidayMapper.toHolidayDto(existing);
         holidayRepository.delete(existing);
         return dto;
+    }
+
+    private void validate(HolidayDto holidayDto, Long currentId) {
+        if (holidayDto.getHolidayDate() == null) {
+            throw new AppException("Holiday date is required", HttpStatus.BAD_REQUEST);
+        }
+        if (holidayDto.getHolidayName() == null || holidayDto.getHolidayName().isBlank()) {
+            throw new AppException("Holiday name is required", HttpStatus.BAD_REQUEST);
+        }
+        holidayDto.setHolidayName(holidayDto.getHolidayName().trim());
+        boolean duplicate = currentId == null
+                ? holidayRepository.existsByHolidayDateAndHolidayNameIgnoreCase(
+                holidayDto.getHolidayDate(), holidayDto.getHolidayName())
+                : holidayRepository.existsByHolidayDateAndHolidayNameIgnoreCaseAndIdNot(
+                holidayDto.getHolidayDate(), holidayDto.getHolidayName(), currentId);
+        if (duplicate) {
+            throw new AppException("This holiday is already saved for that date", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    private String normalizeType(String holidayType) {
+        if (holidayType == null || holidayType.isBlank()) {
+            return "PUBLIC";
+        }
+        String type = holidayType.trim().toUpperCase();
+        if (!type.equals("PUBLIC") && !type.equals("COMPANY") && !type.equals("SPECIAL")) {
+            throw new AppException("Holiday type must be Public, Company, or Special", HttpStatus.BAD_REQUEST);
+        }
+        return type;
     }
 }

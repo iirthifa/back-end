@@ -10,7 +10,7 @@ public class WorkingCalendarEntity extends AuditableEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "day_of_week", nullable = false)
+    @Column(name = "day_of_week", nullable = false, unique = true)
     private Integer dayOfWeek;
 
     @Column(name = "is_working_day", nullable = false)

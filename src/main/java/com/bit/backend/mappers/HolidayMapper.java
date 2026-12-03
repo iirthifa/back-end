@@ -4,6 +4,7 @@ import com.bit.backend.dtos.HolidayDto;
 import com.bit.backend.entities.HolidayEntity;
 import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.List;
 
@@ -14,5 +15,9 @@ public interface HolidayMapper {
 
     List<HolidayDto> toHolidayDtoList(List<HolidayEntity> entities);
 
+    @Mapping(target = "createdBy", ignore = true)
+    @Mapping(target = "createdDate", ignore = true)
+    @Mapping(target = "updatedBy", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     HolidayEntity toHolidayEntity(HolidayDto dto);
 }

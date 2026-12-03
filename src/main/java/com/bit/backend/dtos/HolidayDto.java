@@ -6,6 +6,7 @@ public class HolidayDto {
     private Long id;
     private LocalDate holidayDate;
     private String holidayName;
+    private String holidayType;
     private Boolean isPaid = true;
 
     public HolidayDto() {
@@ -33,6 +34,14 @@ public class HolidayDto {
 
     public void setHolidayName(String holidayName) {
         this.holidayName = holidayName;
+    }
+
+    public String getHolidayType() {
+        return holidayType;
+    }
+
+    public void setHolidayType(String holidayType) {
+        this.holidayType = holidayType;
     }
 
     public Boolean getIsPaid() {

@@ -18,6 +18,9 @@ public class HolidayEntity extends AuditableEntity {
     @Column(name = "holiday_name", nullable = false, length = 100)
     private String holidayName;
 
+    @Column(name = "holiday_type", nullable = false, length = 20)
+    private String holidayType = "PUBLIC";
+
     @Column(name = "is_paid")
     private Boolean isPaid = true;
 
@@ -46,6 +49,14 @@ public class HolidayEntity extends AuditableEntity {
 
     public void setHolidayName(String holidayName) {
         this.holidayName = holidayName;
+    }
+
+    public String getHolidayType() {
+        return holidayType;
+    }
+
+    public void setHolidayType(String holidayType) {
+        this.holidayType = holidayType;
     }
 
     public Boolean getIsPaid() { return isPaid; }
