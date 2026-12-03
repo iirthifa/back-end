@@ -142,7 +142,7 @@ public class EmployeeServiceImpl implements EmployeeServiceI {
         setIfPresent(dto.getElectorateResidence(), existing::setElectorateResidence);
         setIfPresent(dto.getPollingSerialId(), existing::setPollingSerialId);
         setIfPresent(dto.getDistanceToPollingCenter(), existing::setDistanceToPollingCenter);
-        setIfPresent(dto.getPermaMoh(), existing::setPermaMoh);
+        setIfPresent(dto.getPermaMohSerialId(), existing::setPermaMohSerialId);
         setIfPresent(dto.getPoliceStationSerialId(), existing::setPoliceStationSerialId);
         setIfPresent(dto.getCurrAddress1(), existing::setCurrAddress1);
         setIfPresent(dto.getCurrAddress2(), existing::setCurrAddress2);
@@ -150,7 +150,7 @@ public class EmployeeServiceImpl implements EmployeeServiceI {
         setIfPresent(dto.getCurrDistrictSerialId(), existing::setCurrDistrictSerialId);
         setIfPresent(dto.getCurrDivSectSerialId(), existing::setCurrDivSectSerialId);
         setIfPresent(dto.getCurrGndSerialId(), existing::setCurrGndSerialId);
-        setIfPresent(dto.getCurrMoh(), existing::setCurrMoh);
+        setIfPresent(dto.getCurrMohSerialId(), existing::setCurrMohSerialId);
         setIfPresent(dto.getCurrPoliceStationSerialId(), existing::setCurrPoliceStationSerialId);
         setIfPresent(dto.getTransportRouteSerialId(), existing::setTransportRouteSerialId);
         setIfPresent(dto.getFatherName(), existing::setFatherName);

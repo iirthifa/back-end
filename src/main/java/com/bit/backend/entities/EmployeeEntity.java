@@ -127,7 +127,7 @@ public class EmployeeEntity extends AuditableEntity {
     private BigDecimal distanceToPollingCenter;
 
     @Column(length = 150)
-    private String permaMoh;
+    private Long permaMohSerialId;
 
     private Long policeStationSerialId;
 
@@ -150,7 +150,7 @@ public class EmployeeEntity extends AuditableEntity {
     private Long currGndSerialId;
 
     @Column(length = 150)
-    private String currMoh;
+    private Long currMohSerialId;
 
     private Long currPoliceStationSerialId;
 

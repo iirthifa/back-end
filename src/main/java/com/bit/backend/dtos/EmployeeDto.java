@@ -47,7 +47,7 @@ public class EmployeeDto {
     private String electorateResidence;
     private Long pollingSerialId;
     private BigDecimal distanceToPollingCenter;
-    private String permaMoh;
+    private Long permaMohSerialId;
     private Long policeStationSerialId;
     private String currAddress1;
     private String currAddress2;
@@ -55,7 +55,7 @@ public class EmployeeDto {
     private Long currDistrictSerialId;
     private Long currDivSectSerialId;
     private Long currGndSerialId;
-    private String currMoh;
+    private Long currMohSerialId;
     private Long currPoliceStationSerialId;
     private Long transportRouteSerialId;
     private String fatherName;

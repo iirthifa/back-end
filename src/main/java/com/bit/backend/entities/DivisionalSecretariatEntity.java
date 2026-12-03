@@ -7,10 +7,9 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "divisional_secretariat")
 @Getter
 @Setter
-
+@Table(name = "divisional_secretariat")
 public class DivisionalSecretariatEntity extends AuditableEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
