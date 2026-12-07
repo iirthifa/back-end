@@ -7,9 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -34,7 +31,7 @@ public class DesignationController {
     @PostMapping("/designation")
     public ResponseEntity<ApiListResponse<DesignationDto>> addDesignation(@RequestBody DesignationDto designationDto) {
         DesignationDto created = designationServiceI.addDesignation(designationDto);
-        return ResponseEntity.created(URI.create("/api/v1/designation/" + created.getId()))
+        return ResponseEntity.created(URI.create("/api/v1/designation/" + created.getDesig_serial_id()))
                 .body(ApiListResponse.ofOne(created));
     }
 
@@ -49,14 +46,4 @@ public class DesignationController {
     public ResponseEntity<ApiListResponse<DesignationDto>> deleteDesignation(@PathVariable long id) {
         return ResponseEntity.ok(ApiListResponse.ofOne(designationServiceI.deleteDesignation(id)));
     }
-
-    /**
-     * Used by Class Registration grid filter.
-     * Returns empty list until course-enrollment APIs are added.
-
-    @GetMapping("/designation/getClass/{designationId}")
-    public ResponseEntity<ApiListResponse<Map<String, Object>>> getDesignationsForClass(@PathVariable long designationId) {
-        List<Map<String, Object>> empty = Collections.emptyList();
-        return ResponseEntity.ok(ApiListResponse.of(empty));
-    }*/
 }

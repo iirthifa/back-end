@@ -9,6 +9,7 @@ import com.bit.backend.services.DesignationServiceI;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
 
@@ -27,30 +28,32 @@ public class DesignationServiceImpl implements DesignationServiceI {
     @Override
     @Transactional
     public DesignationDto addDesignation(DesignationDto designationDto) {
+        validate(designationDto);
         DesignationEntity entity = designationMapper.toDesignationEntity(designationDto);
-        entity.setId(null);
+        entity.setDesig_serial_id(null);
 
         DesignationEntity saved = designationRepository.save(entity);
+
         return designationMapper.toDesignationDto(saved);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<DesignationDto> getAllDesignations() {
         return designationMapper.toDesignationDtoList(designationRepository.findAll());
     }
 
     @Override
+    @Transactional(readOnly = true)
     public DesignationDto getDesignationById(long id) {
-        DesignationEntity entity = designationRepository.findById(id)
-                .orElseThrow(() -> new AppException("Designation not found", HttpStatus.NOT_FOUND));
-        return designationMapper.toDesignationDto(entity);
+        return designationMapper.toDesignationDto(findOrThrow(id));
     }
 
     @Override
     @Transactional
     public DesignationDto updateDesignation(long id, DesignationDto designationDto) {
-        DesignationEntity existing = designationRepository.findById(id)
-                .orElseThrow(() -> new AppException("Designation not found", HttpStatus.NOT_FOUND));
+        validate(designationDto);
+        DesignationEntity existing = findOrThrow(id);
 
         existing.setDesignationName(designationDto.getDesignationName());
         existing.setGradeLevel(designationDto.getGradeLevel());
@@ -62,10 +65,25 @@ public class DesignationServiceImpl implements DesignationServiceI {
     @Override
     @Transactional
     public DesignationDto deleteDesignation(long id) {
-        DesignationEntity existing = designationRepository.findById(id)
-                .orElseThrow(() -> new AppException("Designation not found", HttpStatus.NOT_FOUND));
+        DesignationEntity existing = findOrThrow(id);
         DesignationDto dto = designationMapper.toDesignationDto(existing);
-        designationRepository.delete(existing);
+        try {
+            designationRepository.delete(existing);
+            designationRepository.flush();
+        } catch (DataIntegrityViolationException ex) {
+            throw new AppException("Designation is in use and cannot be deleted", HttpStatus.CONFLICT);
+        }
         return dto;
+    }
+
+    private void validate(DesignationDto dto) {
+        if (dto == null || dto.getDesignationName() == null || dto.getDesignationName().isBlank()) {
+            throw new AppException("Designation name is required", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    private DesignationEntity findOrThrow(long id) {
+        return designationRepository.findById(id)
+                .orElseThrow(() -> new AppException("Designation not found", HttpStatus.NOT_FOUND));
     }
 }
