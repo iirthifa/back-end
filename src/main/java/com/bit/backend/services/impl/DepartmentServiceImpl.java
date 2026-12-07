@@ -49,7 +49,7 @@ public class DepartmentServiceImpl implements DepartmentServiceI {
         DepartmentEntity saved = departmentRepository.save(entity);
         if (saved.getDeptCode() == null || saved.getDeptCode().isBlank()) {
             saved.setDeptCode("DEPT-" + saved.getDept_serial_id());
-            saved = departmentRepository.save(saved); //?
+            saved = departmentRepository.save(saved);
         }
         return departmentMapper.toDepartmentDto(saved);
     }
