@@ -23,8 +23,9 @@ public interface DepartmentMapper {
 
     List<StatusDto> toStatusDtoList(List<StatusEntity> entities);
 
-    @Mapping(target = "headEmployee", source = "headEmployee")
-    @Mapping(target = "status", source = "status")
+    @Mapping(target = "headEmployeeId", source = "headEmployee.id")
+    @Mapping(target = "headEmployeeName", source = "headEmployee.firstName")
+    @Mapping(target = "statusId", source = "status.id")
     DepartmentDto toDepartmentDto(DepartmentEntity entity);
 
     List<DepartmentDto> toDepartmentDtoList(List<DepartmentEntity> entities);

@@ -1,17 +1,14 @@
 package com.bit.backend.controllers;
 
 import com.bit.backend.dtos.ApiListResponse;
-import com.bit.backend.dtos.StatusDto;
 import com.bit.backend.dtos.DepartmentDto;
-import com.bit.backend.services.StatusServiceI;
+import com.bit.backend.dtos.StatusDto;
 import com.bit.backend.services.DepartmentServiceI;
+import com.bit.backend.services.StatusServiceI;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.net.URI;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+        import java.net.URI;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -25,7 +22,7 @@ public class DepartmentController {
         this.statusServiceI = statusServiceI;
     }
 
-    @GetMapping("department/status")
+    @GetMapping("/department/status")
     public ResponseEntity<ApiListResponse<StatusDto>> getAllStatus() {
         return ResponseEntity.ok(ApiListResponse.of(statusServiceI.getAllStatus()));
     }
@@ -43,14 +40,13 @@ public class DepartmentController {
     @PostMapping("/department")
     public ResponseEntity<ApiListResponse<DepartmentDto>> addDepartment(@RequestBody DepartmentDto departmentDto) {
         DepartmentDto created = departmentServiceI.addDepartment(departmentDto);
-        return ResponseEntity.created(URI.create("/api/v1/department/" + created.getId()))
+        return ResponseEntity.created(URI.create("/api/v1/department/" + created.getDept_serial_id()))
                 .body(ApiListResponse.ofOne(created));
     }
 
     @PutMapping("/department/{id}")
     public ResponseEntity<ApiListResponse<DepartmentDto>> updateDepartment(
-            @PathVariable long id,
-            @RequestBody DepartmentDto departmentDto) {
+            @PathVariable long id, @RequestBody DepartmentDto departmentDto) {
         return ResponseEntity.ok(ApiListResponse.ofOne(departmentServiceI.updateDepartment(id, departmentDto)));
     }
 
@@ -58,14 +54,4 @@ public class DepartmentController {
     public ResponseEntity<ApiListResponse<DepartmentDto>> deleteDepartment(@PathVariable long id) {
         return ResponseEntity.ok(ApiListResponse.ofOne(departmentServiceI.deleteDepartment(id)));
     }
-
-    /**
-     * Used by Class Registration grid filter.
-     * Returns empty list until course-enrollment APIs are added.
-
-    @GetMapping("/department/getClass/{departmentId}")
-    public ResponseEntity<ApiListResponse<Map<String, Object>>> getDepartmentsForClass(@PathVariable long departmentId) {
-        List<Map<String, Object>> empty = Collections.emptyList();
-        return ResponseEntity.ok(ApiListResponse.of(empty));
-    }*/
 }

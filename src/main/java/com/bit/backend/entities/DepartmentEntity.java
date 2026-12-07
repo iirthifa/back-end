@@ -1,9 +1,13 @@
 package com.bit.backend.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "department")
+@Getter
+@Setter
 public class DepartmentEntity extends AuditableEntity {
 
     @Id
@@ -30,47 +34,4 @@ public class DepartmentEntity extends AuditableEntity {
     public DepartmentEntity() {
     }
 
-    public Long getId() {
-        return dept_serial_id;
-    }
-
-    public void setId(Long id) {
-        this.dept_serial_id = id;
-    }
-
-    public String getDeptCode() {
-        return deptCode;
-    }
-
-    public void setDeptCode(String deptCode) {
-        this.deptCode = deptCode;
-    }
-
-    public String getDeptName() {
-        return deptName;
-    }
-
-    public void setDeptName(String deptName) {
-        this.deptName = deptName;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public EmployeeEntity getHeadEmployee() { return headEmployee; }
-
-    public void setHeadEmployee(EmployeeEntity headEmployee) { this.headEmployee = headEmployee; }
-
-    public StatusEntity getStatus() {
-        return status;
-    }
-
-    public void setStatus(StatusEntity status) {
-        this.status = status;
-    }
 }
